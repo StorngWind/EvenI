@@ -30,6 +30,11 @@ public class PlayerController : BaseController
         // 마우스 커서의 현재 화면 픽셀 좌표(Screen Space)를 읽어와 저장
         pointerPosition = context.ReadValue<Vector2>();
     }
+    public void OnFire(InputAction.CallbackContext context)
+    {
+        if (context.canceled) {isAttacking = false; return; }
+        if(context.performed && !UiInput.Blocks(input, context)) isAttacking = true;
+    }
 
     // 4. 매 프레임 행동 처리: 부모 클래스의 Update()에서 매 프레임 자동으로 호출됨
     protected override void HandleAction()
@@ -45,4 +50,6 @@ public class PlayerController : BaseController
         // 충분히 떨어져 있다면 방향 벡터의 길이를 1로 정규화하여 바라보는 방향(lookDirection)에 적용
         else lookDirection = direction.normalized;
     }
+
+    
 }

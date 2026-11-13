@@ -20,8 +20,15 @@ public class BaseController : MonoBehaviour
     private Vector2 knockback = Vector2.zero;
     private float knockbackDuration = 0.0f;
 
-    protected StatHandler statHandler;
+    protected StatHandler statHandler; //캐릭터의 능력치를 담고있는 컴포넌트
     protected AnimationHandler animationHandler;
+
+    [SerializeField] public WeaponHandler WeaponPrefab; //장착할 무기 프리팹
+    protected WeaponHandler weaponHandler; //장착된 무기
+
+
+    protected bool isAttacking; //공격 여부
+    private float timeSinceLastAttack = float.MaxValue; //마지막 공격 이후경과 시간
 
     // 1. 초기화: 게임 오브젝트가 생성될 때 Rigidbody2D 컴포넌트를 찾아 연결
     protected virtual void Awake()
@@ -29,6 +36,12 @@ public class BaseController : MonoBehaviour
         _rigidbody2D = GetComponent<Rigidbody2D>();
         animationHandler = GetComponent<AnimationHandler>();
         statHandler = GetComponent<StatHandler>();
+
+        //프리팹이 지정되어 있다면 생성하여 장착 위치에 부착
+        if (WeaponPrefab != null)
+            weaponHandler = Instantiate(WeaponPrefab, weaponPivot);
+        else
+            weaponHandler = GetComponentInChildren<WeaponHandler>(); //이미 붙어있는 무기 사용
     }
 
     protected virtual void Start()
@@ -41,6 +54,7 @@ public class BaseController : MonoBehaviour
     {
         HandleAction();        // 자식 클래스에서 구체적인 행동(입력 등)을 구현할 함수
         Rotate(lookDirection); // 바라보는 방향에 맞춰 캐릭터 및 무기 회전
+        HandleAttackDelay();  //공격 입력 및 쿨타임 관리
     }
 
     // 3. 물리 프레임마다 호출: 실제 이동(Rigidbody2D) 및 넉백 타이머 감소
@@ -97,6 +111,9 @@ public class BaseController : MonoBehaviour
         {
             weaponPivot.rotation = Quaternion.Euler(0f, 0f, rotZ);
         }
+
+        //무기도 함께 좌우반전
+        weaponHandler?.Rotate(isLeft);
     }
 
     // 외부에서 공격받았을 때 호출하여 넉백을 적용하는 함수
@@ -106,5 +123,33 @@ public class BaseController : MonoBehaviour
 
         // 상대방(other) 반대편으로 밀려나는 방향 벡터(길이 1)를 구한 뒤 힘(power)을 곱함
         knockback = -(other.position - transform.position).normalized * power;
+    }
+
+    private void HandleAttackDelay()
+    {
+        if (weaponHandler == null)
+            return;
+
+        //공격 쿨다운 중이면 시간 누적
+        if (timeSinceLastAttack <= weaponHandler.Delay)
+        {
+            timeSinceLastAttack += Time.deltaTime;
+        }
+
+        //공격 입력중이고 쿨타임이 끝났으면 공격 실행
+        if (isAttacking && timeSinceLastAttack > weaponHandler.Delay)
+        {
+            timeSinceLastAttack = 0;
+            Attack(); //공격실행
+        }
+    }
+
+    //바라보는 방향이 있을 때만 공격
+    protected virtual void Attack()
+    {
+        if(lookDirection != Vector2.zero)
+        {
+            weaponHandler?.Attack();
+        }
     }
 }
