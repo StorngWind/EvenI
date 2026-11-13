@@ -20,10 +20,15 @@ public class BaseController : MonoBehaviour
     private Vector2 knockback = Vector2.zero;
     private float knockbackDuration = 0.0f;
 
+    protected StatHandler statHandler;
+    protected AnimationHandler animationHandler;
+
     // 1. 초기화: 게임 오브젝트가 생성될 때 Rigidbody2D 컴포넌트를 찾아 연결
     protected virtual void Awake()
     {
         _rigidbody2D = GetComponent<Rigidbody2D>();
+        animationHandler = GetComponent<AnimationHandler>();
+        statHandler = GetComponent<StatHandler>();
     }
 
     protected virtual void Start()
@@ -60,7 +65,7 @@ public class BaseController : MonoBehaviour
     private void MoveMent(Vector2 direction)
     {
         // 기본 이동 속도를 5로 설정
-        direction = direction * 5;
+        direction = direction * statHandler.Speed;
 
         // 넉백 중이라면 원래 이동 속도를 20%로 줄이고 넉백 힘을 더함
         if (knockbackDuration > 0.0f)
@@ -71,6 +76,8 @@ public class BaseController : MonoBehaviour
 
         // 최종 계산된 속도 벡터를 Rigidbody2D에 적용해 실제 이동 수행
         _rigidbody2D.linearVelocity = direction;
+
+        animationHandler.Move(direction); //움직이는 애니메이션 적용
     }
 
     // 바라보는 방향(lookDirection)에 맞춰 캐릭터 좌우 반전 및 무기 각도를 조절하는 함수
