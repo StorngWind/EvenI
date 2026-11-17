@@ -29,6 +29,8 @@ public class RangeWeaponHandler : WeaponHandler
 
     public Color ProjectileColor { get { return projectileColor; } }
 
+    private ProjectileManager projectileManager; //투사체 발사 매니저 참조
+
     public override void Attack()
     {
         base.Attack();
@@ -51,10 +53,20 @@ public class RangeWeaponHandler : WeaponHandler
 
         }
     }
+    protected override void Start()
+    {
+        base.Start();
+        projectileManager = ProjectileManager.Instance;
+    }
 
     private void CreateProjectile(Vector2 _lookDirection, float angle)
     {
         Debug.Log($"공격 방향{RotateVector2(_lookDirection, angle)}");
+
+        //회전된 방향 벡터 계산 후 투사체 발사 요청
+        projectileManager.ShootBullet(this,           //어떤 무기에서 발사했는지   
+            projectileSpawnPosition.position,         //총알이 나올 위치
+            RotateVector2(_lookDirection, angle));    //방향 벡터 회전
     }
 
     // 방향 벡터를 주어진 각도만큼 회전

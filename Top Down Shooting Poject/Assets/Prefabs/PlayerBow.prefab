@@ -198,7 +198,7 @@ MonoBehaviour:
   attackRange: 8
   target:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
   isOnKnockback: 1
   knockbackPower: 0.8
   knockbackTime: 0.1
@@ -209,4 +209,4 @@ MonoBehaviour:
   spread: 1
   numberofProjectilesPerShot: 1
   multipleProjectilesAngel: 5
-  projectileColor: {r: 0, g: 0, b: 0, a: 0}
+  projectileColor: {r: 1, g: 1, b: 1, a: 1}
