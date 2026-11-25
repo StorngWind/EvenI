@@ -134,7 +134,7 @@ Animator:
   m_GameObject: {fileID: 1116712584401673836}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 0df16ed72e0a0854d82eda4d3920a7c0, type: 2}
+  m_Controller: {fileID: 9100000, guid: 1eaa3aa9e19a7be4b892071157d4dcb3, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -159,8 +159,8 @@ GameObject:
   - component: {fileID: 5701948680381695302}
   - component: {fileID: 7840361198126592232}
   - component: {fileID: 8778354446099927570}
-  - component: {fileID: 8133563240412513896}
   - component: {fileID: 1773484011875417612}
+  - component: {fileID: 4446473803195930822}
   m_Layer: 7
   m_Name: OrcShaman
   m_TagString: Untagged
@@ -285,18 +285,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResourceController
   healthChangeDelay: 0.5
---- !u!114 &8133563240412513896
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8164724367938153967}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 337296ae3df287c4c825d3e1578d2b28, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AnimationHandler
+  damageClip: {fileID: 8300000, guid: f0f7ea91606174a6ea98d944a41fd8c8, type: 3}
 --- !u!114 &1773484011875417612
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -314,6 +303,18 @@ MonoBehaviour:
   WeaponPrefab: {fileID: 0}
   Target: {fileID: 0}
   followRange: 12
+--- !u!114 &4446473803195930822
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8164724367938153967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 337296ae3df287c4c825d3e1578d2b28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimationHandler
 --- !u!1001 &5185658739272396812
 PrefabInstance:
   m_ObjectHideFlags: 0

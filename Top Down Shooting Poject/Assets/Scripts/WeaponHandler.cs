@@ -1,5 +1,6 @@
 using Unity.Hierarchy;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class WeaponHandler : MonoBehaviour
 {
@@ -18,6 +19,8 @@ public class WeaponHandler : MonoBehaviour
 
     [SerializeField] private float attackRange = 10f; //공격 가능 범위
     public float AttackRange { get => attackRange; set => attackRange = value; }
+
+    public AudioClip attackSoundClip;
 
     public LayerMask target; //공격 대상 레이어
 
@@ -65,6 +68,9 @@ public class WeaponHandler : MonoBehaviour
     public virtual void Attack()
     {
         AttackAnimation();
+
+        if (attackSoundClip != null)
+            SoundManager.PlayClip(attackSoundClip);
     }
 
     public void AttackAnimation()

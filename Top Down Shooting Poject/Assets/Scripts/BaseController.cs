@@ -30,6 +30,8 @@ public class BaseController : MonoBehaviour
     protected bool isAttacking; //공격 여부
     private float timeSinceLastAttack = float.MaxValue; //마지막 공격 이후경과 시간
 
+    
+
     // 1. 초기화: 게임 오브젝트가 생성될 때 Rigidbody2D 컴포넌트를 찾아 연결
     protected virtual void Awake()
     {
@@ -52,6 +54,7 @@ public class BaseController : MonoBehaviour
     // 2. 매 프레임 호출: 입력/AI 판단 처리 및 캐릭터/무기 회전
     protected virtual void Update()
     {
+        if (GameManager.instance != null && !GameManager.instance.IsPlaying) return;
         HandleAction();        // 자식 클래스에서 구체적인 행동(입력 등)을 구현할 함수
         Rotate(lookDirection); // 바라보는 방향에 맞춰 캐릭터 및 무기 회전
         HandleAttackDelay();  //공격 입력 및 쿨타임 관리
@@ -60,6 +63,7 @@ public class BaseController : MonoBehaviour
     // 3. 물리 프레임마다 호출: 실제 이동(Rigidbody2D) 및 넉백 타이머 감소
     protected virtual void FixedUpdate()
     {
+        if (GameManager.instance != null && !GameManager.instance.IsPlaying) {_rigidbody2D.linearVelocity = Vector2.zero; return; }
         MoveMent(movementDirection);
 
         // 넉백 지속 시간이 남아있다면 물리 시간만큼 차감
@@ -103,6 +107,7 @@ public class BaseController : MonoBehaviour
         // 절대값 각도가 90도보다 크면 왼쪽을 바라보고 있는 것으로 판정
         bool isLeft = Mathf.Abs(rotZ) > 90f;
 
+        if(direction.sqrMagnitude < 0.001f) {return; } 
         // 왼쪽을 볼 때는 캐릭터 이미지를 좌우 반전(Flip)
         characterRenderer.flipX = isLeft;
 
@@ -151,5 +156,24 @@ public class BaseController : MonoBehaviour
         {
             weaponHandler?.Attack();
         }
+    }
+
+    public virtual void Death()
+    {
+        _rigidbody2D.linearVelocity = Vector3.zero;
+
+        foreach(SpriteRenderer renderer in transform.GetComponentsInChildren<SpriteRenderer>())
+        {
+            Color color = renderer.color;
+            color.a = 0.3f;
+            renderer.color = color;
+        }
+
+        foreach(Behaviour component in transform.GetComponentsInChildren<Behaviour>())
+        {
+            component.enabled = false;
+        }
+
+        Destroy(gameObject, 2f); //2초뒤 파괴
     }
 }

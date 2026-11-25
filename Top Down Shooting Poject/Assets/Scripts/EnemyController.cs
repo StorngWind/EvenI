@@ -41,20 +41,21 @@ public class EnemyController : BaseController
         Vector2 direction = DirectionToTarget();
 
         isAttacking = false;
-        if(distance <= followRange) // 타켓이 일정 거리 안에 있을때만 추적
+        movementDirection = Vector2.zero;
+        if (distance <= followRange) // 타켓이 일정 거리 안에 있을때만 추적
         {
             lookDirection = direction;  //방향 돌리기
 
-            if(distance <= weaponHandler.AttackRange) //공격 사거리 안으로 들어온경우
+            if (distance <= weaponHandler.AttackRange) //공격 사거리 안으로 들어온경우
             {
-                int layerMaskTarget = weaponHandler.target; 
-                
+                int layerMaskTarget = weaponHandler.target;
+
                 //앞에 장애물이 있는지 확인후 대상이 맞는지 체크
                 RaycastHit2D hit = Physics2D.Raycast(transform.position, direction, weaponHandler.AttackRange * 1.5f,
-                    ( 1 << LayerMask.NameToLayer("Level")) | layerMaskTarget);
+                    (1 << LayerMask.NameToLayer("Level")) | layerMaskTarget);
 
                 //공격 가능 대상이 정확히 맞았을때 공격
-                if(hit.collider != null && layerMaskTarget == ( layerMaskTarget | (1 << hit.collider.gameObject.layer)))
+                if (hit.collider != null && layerMaskTarget == (layerMaskTarget | (1 << hit.collider.gameObject.layer)))
                 {
                     isAttacking = true;
                 }
@@ -71,5 +72,11 @@ public class EnemyController : BaseController
         {
             movementDirection = Vector2.zero;
         }
+    }
+
+    public override void Death()
+    {
+        base.Death();
+        EnemyManager.RemoveEnemyOnDeath(this);
     }
 }

@@ -38,6 +38,7 @@ public class ProjectileController : MonoBehaviour
         if(currentDuration > rangeWeaponHandler.Duration) //생존시간이 끝나면 파괴
         {
             DestroyProjectile(transform.position, false);
+            return;
         }
         //물리이동 처리 (방향 * 속도)
         _rigidbody.linearVelocity = direction * rangeWeaponHandler.Speed;
@@ -46,6 +47,11 @@ public class ProjectileController : MonoBehaviour
     //투사체 파괴
     private void DestroyProjectile(Vector3 position, bool createFx)
     {
+        if(!isReady) { return; }
+        isReady = false;
+
+        _rigidbody.linearVelocity = Vector2.zero;
+
         if (createFx)
         {
             projectileManager.CreateImpactParticlesAtPosition(position, rangeWeaponHandler);
@@ -56,14 +62,29 @@ public class ProjectileController : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        if (!isReady) { return; }
         //지형 충돌 시 약간 앞 위치에 이펙트 생성 후 파괴
         if (levelCollisionLayer.value == (levelCollisionLayer.value | (1 << collision.gameObject.layer)))
         {
-            DestroyProjectile(collision.ClosestPoint(transform.position) - direction * .2f, fxOnDestroy);
+            DestroyProjectile(collision.ClosestPoint(transform.position) - direction * .16f, fxOnDestroy);
         }
         //공격 대상 레이어에 충돌했을 경우
         else if (rangeWeaponHandler.target.value == (rangeWeaponHandler.target.value | (1 << collision.gameObject.layer)))
         {
+            ResourceController resourceController = collision.GetComponent<ResourceController>();
+            if (resourceController != null)
+            {
+                resourceController.ChangeHealth(-rangeWeaponHandler.Power);
+                if (rangeWeaponHandler.IsOnKnockback)
+                {
+                    BaseController controller = collision.GetComponent<BaseController>();
+                    if (controller != null)
+                    {
+                        controller.ApplyKnockback(transform, rangeWeaponHandler.KnockbackPower, rangeWeaponHandler.KnockbackTime);
+                    }
+                }
+            }
+
             DestroyProjectile(collision.ClosestPoint(transform.position), fxOnDestroy);
         }
     }
@@ -77,8 +98,8 @@ public class ProjectileController : MonoBehaviour
 
         this.direction = direction;
         currentDuration = 0;
+
         //크기와 색상 적용
-        transform.localScale = Vector3.one * weaponHandler.BulletSize;
         spriteRenderer.color = weaponHandler.ProjectileColor;
 
         //회전 방향설정

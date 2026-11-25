@@ -102,7 +102,7 @@ Animator:
   m_GameObject: {fileID: 1646769687956354023}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 4b599660f09e58b4fb8200bf5fbac384, type: 2}
+  m_Controller: {fileID: 9100000, guid: 2309efd07c6051d4e883d9378f6075ac, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -159,8 +159,8 @@ GameObject:
   - component: {fileID: 638614927364648484}
   - component: {fileID: 7214975579086778078}
   - component: {fileID: 7539101747113305062}
-  - component: {fileID: 4253305211592649774}
   - component: {fileID: 8695927489754896154}
+  - component: {fileID: 3865526934561354621}
   m_Layer: 7
   m_Name: Goblin
   m_TagString: Untagged
@@ -177,8 +177,8 @@ Transform:
   m_GameObject: {fileID: 9079116629573756059}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.92, y: -0.06707, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1.05, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7799316869870168580}
@@ -246,7 +246,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: -0.13131091}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -256,7 +256,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.48, y: 0.8}
+  m_Size: {x: 0.4, y: 0.48754054}
   m_EdgeRadius: 0
 --- !u!114 &7214975579086778078
 MonoBehaviour:
@@ -285,18 +285,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResourceController
   healthChangeDelay: 0.5
---- !u!114 &4253305211592649774
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9079116629573756059}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 337296ae3df287c4c825d3e1578d2b28, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AnimationHandler
+  damageClip: {fileID: 8300000, guid: d7d04bd121ead40b7a686fe55a0141d7, type: 3}
 --- !u!114 &8695927489754896154
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -314,6 +303,18 @@ MonoBehaviour:
   WeaponPrefab: {fileID: 0}
   Target: {fileID: 0}
   followRange: 12
+--- !u!114 &3865526934561354621
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9079116629573756059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 337296ae3df287c4c825d3e1578d2b28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimationHandler
 --- !u!1001 &2688518012422883779
 PrefabInstance:
   m_ObjectHideFlags: 0

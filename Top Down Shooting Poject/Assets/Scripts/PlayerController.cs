@@ -51,5 +51,9 @@ public class PlayerController : BaseController
         else lookDirection = direction.normalized;
     }
 
-    
+    public override void Death()
+    {
+            base.Death();
+        GameManager.instance.GameOver();
+    }
 }

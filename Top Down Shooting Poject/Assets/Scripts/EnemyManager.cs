@@ -93,7 +93,7 @@ public class EnemyManager : MonoBehaviour
         GameObject spawnedEnemy = Instantiate(randomPrefab, new Vector3(randomPosition.x, randomPosition.y),
             Quaternion.identity, enemyContainer);
         EnemyController enemyController = spawnedEnemy.GetComponent<EnemyController>();
-        enemyController.Init(this, gameManager.player.transform);
+        enemyController.Init(this, gameManager.Player.transform);
 
         activeEnemies.Add(enemyController);
     }

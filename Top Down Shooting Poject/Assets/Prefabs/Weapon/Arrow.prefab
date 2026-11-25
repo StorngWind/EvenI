@@ -154,7 +154,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileController
   levelCollisionLayer:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 0
   fxOnDestroy: 1
 --- !u!1 &8398294052456218748
 GameObject:
