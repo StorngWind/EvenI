@@ -1614,16 +1614,26 @@ MonoBehaviour:
   m_XRTrackingOrigin: {fileID: 0}
   m_ActionsAsset: {fileID: -944628639613478452, guid: 9e0f6dd682cc3e34d96dba720765c21b,
     type: 3}
-  m_PointAction: {fileID: 1694005146}
-  m_MoveAction: {fileID: 1722274345}
-  m_SubmitAction: {fileID: 1376142650}
-  m_CancelAction: {fileID: 836244284}
-  m_LeftClickAction: {fileID: 1841163283}
-  m_MiddleClickAction: {fileID: 0}
-  m_RightClickAction: {fileID: 0}
-  m_ScrollWheelAction: {fileID: 0}
-  m_TrackedDevicePositionAction: {fileID: 0}
-  m_TrackedDeviceOrientationAction: {fileID: 0}
+  m_PointAction: {fileID: 1054132383583890850, guid: 9e0f6dd682cc3e34d96dba720765c21b,
+    type: 3}
+  m_MoveAction: {fileID: 3710738434707379630, guid: 9e0f6dd682cc3e34d96dba720765c21b,
+    type: 3}
+  m_SubmitAction: {fileID: 2064916234097673511, guid: 9e0f6dd682cc3e34d96dba720765c21b,
+    type: 3}
+  m_CancelAction: {fileID: -1967631576421560919, guid: 9e0f6dd682cc3e34d96dba720765c21b,
+    type: 3}
+  m_LeftClickAction: {fileID: 8056856818456041789, guid: 9e0f6dd682cc3e34d96dba720765c21b,
+    type: 3}
+  m_MiddleClickAction: {fileID: -687142813494840487, guid: 9e0f6dd682cc3e34d96dba720765c21b,
+    type: 3}
+  m_RightClickAction: {fileID: 4330204586847833790, guid: 9e0f6dd682cc3e34d96dba720765c21b,
+    type: 3}
+  m_ScrollWheelAction: {fileID: 2286088120525775299, guid: 9e0f6dd682cc3e34d96dba720765c21b,
+    type: 3}
+  m_TrackedDevicePositionAction: {fileID: -4691163804224777779, guid: 9e0f6dd682cc3e34d96dba720765c21b,
+    type: 3}
+  m_TrackedDeviceOrientationAction: {fileID: 9107084923367984122, guid: 9e0f6dd682cc3e34d96dba720765c21b,
+    type: 3}
   m_DeselectOnBackgroundClick: 1
   m_PointerBehavior: 0
   m_CursorLockBehavior: 0
@@ -7460,20 +7470,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 789449787}
   m_CullTransparentMesh: 1
---- !u!114 &836244284
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fc1515ab76e54f068e2f2207940fab32, type: 3}
-  m_Name: UI/Cancel
-  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
-  m_Asset: {fileID: -944628639613478452, guid: 9e0f6dd682cc3e34d96dba720765c21b, type: 3}
-  m_ActionId: c3935b69-f4ab-424b-b14e-3eb378d21452
 --- !u!1 &884701625
 GameObject:
   m_ObjectHideFlags: 0
@@ -7584,7 +7580,6 @@ GameObject:
   - component: {fileID: 1029635612}
   - component: {fileID: 1029635611}
   - component: {fileID: 1029635615}
-  - component: {fileID: 1029635616}
   m_Layer: 5
   m_Name: UI
   m_TagString: Untagged
@@ -7689,23 +7684,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73d3f5f909e53374ea609b2c6cd279dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
---- !u!114 &1029635616
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1029635610}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
-  m_IgnoreReversedGraphics: 1
-  m_BlockingObjects: 0
-  m_BlockingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
 --- !u!1 &1041526309
 GameObject:
   m_ObjectHideFlags: 0
@@ -10470,20 +10448,6 @@ Transform:
   - {fileID: 1712507320}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1376142650
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fc1515ab76e54f068e2f2207940fab32, type: 3}
-  m_Name: UI/Submit
-  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
-  m_Asset: {fileID: -944628639613478452, guid: 9e0f6dd682cc3e34d96dba720765c21b, type: 3}
-  m_ActionId: ed4b0b50-d1cd-46e1-b434-287a7549ef2e
 --- !u!1 &1421997546
 GameObject:
   m_ObjectHideFlags: 0
@@ -15908,20 +15872,6 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3: W
---- !u!114 &1694005146
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fc1515ab76e54f068e2f2207940fab32, type: 3}
-  m_Name: UI/Point
-  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
-  m_Asset: {fileID: -944628639613478452, guid: 9e0f6dd682cc3e34d96dba720765c21b, type: 3}
-  m_ActionId: 274b2d07-3a17-4d76-83bb-e23ad7050bbe
 --- !u!1 &1696703144
 GameObject:
   m_ObjectHideFlags: 0
@@ -17200,20 +17150,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResourceController
   healthChangeDelay: 0.2
   damageClip: {fileID: 8300000, guid: 4853a95cf97204b82bddb5f203566416, type: 3}
---- !u!114 &1722274345
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fc1515ab76e54f068e2f2207940fab32, type: 3}
-  m_Name: UI/Navigate
-  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
-  m_Asset: {fileID: -944628639613478452, guid: 9e0f6dd682cc3e34d96dba720765c21b, type: 3}
-  m_ActionId: c595c647-16f3-41ce-b604-acaec0c355f3
 --- !u!1 &1829016233
 GameObject:
   m_ObjectHideFlags: 0
@@ -17472,20 +17408,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1830584377}
   m_CullTransparentMesh: 1
---- !u!114 &1841163283
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fc1515ab76e54f068e2f2207940fab32, type: 3}
-  m_Name: UI/Click
-  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
-  m_Asset: {fileID: -944628639613478452, guid: 9e0f6dd682cc3e34d96dba720765c21b, type: 3}
-  m_ActionId: d71c0056-254d-4418-998c-af13e39f8914
 --- !u!1 &1865155492
 GameObject:
   m_ObjectHideFlags: 0
