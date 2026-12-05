@@ -34,11 +34,16 @@ public class UIManager : MonoBehaviour
         ChangeState(UIState.Game);
     }
 
-    public void SetGameOver()
+    public void SetGameOver(bool completed = false)
     {
+        gameOverUI.SetResult(completed);
         ChangeState(UIState.GameOver);
     }
 
+    public void ChangeProgress(int stage, int wave)
+    {
+        gameUI.UpdateProgress(stage, wave);
+    }
     public void ChangeWave(int waveIndex)
     {
         gameUI.UpdateWaveText(waveIndex);
@@ -56,4 +61,6 @@ public class UIManager : MonoBehaviour
         gameUI.SetActive(currentState);
         gameOverUI.SetActive(currentState);
     }
+
+
 }

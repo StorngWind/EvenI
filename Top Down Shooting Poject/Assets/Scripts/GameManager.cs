@@ -11,6 +11,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private UIManager uiManager;
     [SerializeField] private CameraShake cameraShake;
 
+    private int stageKey = 1; // 현재 진행 중인 스테이지 번호
     private ResourceController resource; // 플레이어 체력 관리 컴포넌트
     private int currentWaveIndex;        // 현재 웨이브 번호
 
@@ -35,33 +36,50 @@ public class GameManager : MonoBehaviour
 
         IsPlaying = true;
         uiManager.SetPlayGame();
-        StartNextWave();
+        StartStage();
     }
 
-    // 다음 웨이브 시작 및 난이도 증가
-    private void StartNextWave()
+    private void StartStage()
     {
-        currentWaveIndex++;
-        uiManager.ChangeWave(currentWaveIndex);
-        enemyManager.StartWave(1 + currentWaveIndex / 5); // 5웨이브마다 적 스폰 수/강도 증가
-        cameraShake.ShakeCamera(1, 0.8f, 1);              // 웨이브 시작 연출용 카메라 흔들림
+        StageInfo stage = StageData.Find(stageKey);
+        if(stage == null)
+        {
+            FinishGame(true);
+            return;
+        }
+        uiManager.ChangeProgress(stageKey, currentWaveIndex + 1);
+        if (stage.waves[currentWaveIndex].hasBoss)
+            cameraShake.ShakeCamera(1, .8f, 1);
+        enemyManager.StartStage(stage, currentWaveIndex);
     }
 
     // 현재 웨이브 종료 시 호출
     public void EndOfWave()
     {
-        if (IsPlaying) StartNextWave();
+        if (!IsPlaying) return;
+        currentWaveIndex++;
+        if(currentWaveIndex >= StageData.Find(stageKey).waves.Length)
+        {
+            stageKey++;
+            currentWaveIndex = 0;
+        }
+        StartStage();
     }
 
     // 게임 오버 처리
     public void GameOver()
     {
-        if (!IsPlaying) return;
+        FinishGame(false);
+    }
 
+    private void FinishGame(bool completed)
+    {
+        if (!IsPlaying) return;
         IsPlaying = false;
         enemyManager.StopWave();
-        uiManager.SetGameOver();
-        Time.timeScale = 0; // 게임 일시정지
+        uiManager.SetGameOver(completed);
+        cameraShake.StopShake();
+        Time.timeScale = 0;
     }
 
     // 현재 씬 재시작

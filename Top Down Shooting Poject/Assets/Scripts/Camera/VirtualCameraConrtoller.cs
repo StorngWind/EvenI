@@ -2,7 +2,7 @@ using UnityEngine;
 using Unity.Cinemachine;
 
 // 가상 카메라와 2D 박스 콜라이더가 반드시 존재하도록 강제
-[RequireComponent(typeof(CinemachineVirtualCamera), typeof(BoxCollider2D))]
+[RequireComponent(typeof(CinemachineCamera), typeof(BoxCollider2D))]
 public class VirtualCameraConrtoller : MonoBehaviour
 {
     [SerializeField] private int normalPriority = 5;  // 비활성(평상시) 카메라 우선순위

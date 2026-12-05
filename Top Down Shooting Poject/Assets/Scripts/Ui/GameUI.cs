@@ -19,6 +19,11 @@ public class GameUI : BaseUI
         hpSlider.value = percentage;
     }
 
+    public void UpdateProgress(int stage, int wave)
+    {
+               waveText.text = $"Stage {stage} - Wave {wave}";
+    }
+
     public void UpdateWaveText(int wave)
     {
         waveText.text = wave.ToString();

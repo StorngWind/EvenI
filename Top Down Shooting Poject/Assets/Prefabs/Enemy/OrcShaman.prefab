@@ -323,10 +323,56 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3352374914031018095}
     m_Modifications:
+    - target: {fileID: 1834281258394938361, guid: 23e3712e8d1907a4cb1a17e4e0012d4d,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.37
+      objectReference: {fileID: 0}
     - target: {fileID: 2150695577550072370, guid: 23e3712e8d1907a4cb1a17e4e0012d4d,
         type: 3}
       propertyPath: power
       value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2150695577550072370, guid: 23e3712e8d1907a4cb1a17e4e0012d4d,
+        type: 3}
+      propertyPath: speed
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2150695577550072370, guid: 23e3712e8d1907a4cb1a17e4e0012d4d,
+        type: 3}
+      propertyPath: attackRange
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2150695577550072370, guid: 23e3712e8d1907a4cb1a17e4e0012d4d,
+        type: 3}
+      propertyPath: bulletIndex
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2150695577550072370, guid: 23e3712e8d1907a4cb1a17e4e0012d4d,
+        type: 3}
+      propertyPath: isOnKnockback
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2150695577550072370, guid: 23e3712e8d1907a4cb1a17e4e0012d4d,
+        type: 3}
+      propertyPath: knockbackPower
+      value: 1.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2150695577550072370, guid: 23e3712e8d1907a4cb1a17e4e0012d4d,
+        type: 3}
+      propertyPath: multipleProjectilesAngel
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4202206200834435077, guid: 23e3712e8d1907a4cb1a17e4e0012d4d,
+        type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 70b523d7578f9be4b8e36aae819a5021,
+        type: 3}
+    - target: {fileID: 4435545612839754704, guid: 23e3712e8d1907a4cb1a17e4e0012d4d,
+        type: 3}
+      propertyPath: m_Controller
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 4610123296650738044, guid: 23e3712e8d1907a4cb1a17e4e0012d4d,
         type: 3}
@@ -381,7 +427,7 @@ PrefabInstance:
     - target: {fileID: 9215271299768985071, guid: 23e3712e8d1907a4cb1a17e4e0012d4d,
         type: 3}
       propertyPath: m_Name
-      value: EnemyBow
+      value: EnemyStaff
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

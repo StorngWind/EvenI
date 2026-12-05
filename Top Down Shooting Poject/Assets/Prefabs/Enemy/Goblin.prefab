@@ -326,7 +326,7 @@ PrefabInstance:
     - target: {fileID: 2150695577550072370, guid: 23e3712e8d1907a4cb1a17e4e0012d4d,
         type: 3}
       propertyPath: power
-      value: 5
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 4610123296650738044, guid: 23e3712e8d1907a4cb1a17e4e0012d4d,
         type: 3}

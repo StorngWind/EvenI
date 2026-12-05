@@ -75,7 +75,8 @@ public class WeaponHandler : MonoBehaviour
 
     public void AttackAnimation()
     {
-        animator.SetTrigger(IsAttack);
+       if(animator != null)
+            animator.SetTrigger(IsAttack);
     }
 
     public virtual void Rotate(bool isLeft)
