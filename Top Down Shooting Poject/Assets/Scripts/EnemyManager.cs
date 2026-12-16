@@ -8,6 +8,9 @@ public class EnemyManager : MonoBehaviour
 {
     private Coroutine waveRoutine; //웨이브 코루틴
 
+    [SerializeField] private GameObject[] itemPrefabs;
+    [SerializeField] private Transform itemContainer;
+
     [SerializeField]
     private List<GameObject> enemyPrefabs; // 생성 할 적 프리팹 리스트
 
@@ -24,7 +27,7 @@ public class EnemyManager : MonoBehaviour
     [SerializeField] private Transform enemyContainer;
     [SerializeField] private float timeBetweenSpawns = 0.2f; //개별 적 생성 간 간격
     [SerializeField] private float timeBetweenWaves = 1.0f;  //웨이브 간 대기 시간
-
+    
     GameManager gameManager;
 
     public void Init(GameManager gameManager)
@@ -141,7 +144,13 @@ public class EnemyManager : MonoBehaviour
 
     public void RemoveEnemyOnDeath(EnemyController enemy)
     {
-        activeEnemies.Remove(enemy);
+
+        if(!activeEnemies.Remove(enemy)) return;
+        if (gameManager.IsPlaying && itemPrefabs.Length > 0)
+        {
+            GameObject prefab = itemPrefabs[Random.Range(0, itemPrefabs.Length)];
+            Instantiate(prefab, enemy.transform.position, Quaternion.identity, itemContainer);
+        }
         if(enemySpawnComplite && activeEnemies.Count ==0)
                 gameManager.EndOfWave();
     }

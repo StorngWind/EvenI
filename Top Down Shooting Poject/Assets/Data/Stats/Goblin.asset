@@ -17,6 +17,6 @@ MonoBehaviour:
   - statType: 0
     baseValue: 10
   - statType: 1
-    baseValue: 4
+    baseValue: 2
   - statType: 2
     baseValue: 0

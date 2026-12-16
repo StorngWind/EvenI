@@ -56,4 +56,17 @@ public class PlayerController : BaseController
             base.Death();
         GameManager.instance.GameOver();
     }
+
+    public void UseItem(ItemData item)
+    {
+        foreach (StatEntry modifier in item.StatModifiers)
+            statHandler.ModifyStat(modifier.statType, modifier.baseValue, !item.isTemporary, item.duration);
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (GameManager.instance == null || !GameManager.instance.IsPlaying) return;
+        if (other.TryGetComponent(out ItemHandler item)) item.TryCollect(this);
+        
+    }
 }
