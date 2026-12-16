@@ -36,7 +36,8 @@ public class RangeWeaponHandler : WeaponHandler
         base.Attack();
 
         float projectilesAngleSpace = multipleProjectilesAngel; //총알간 각도 간격
-        int numberOfProjectilesPerShot = numberofProjectilesPerShot; //발사할 총알 수
+        StatHandler stats = Controller.GetComponent<StatHandler>();
+        int numberOfProjectilesPerShot = Mathf.Max(1, Mathf.RoundToInt(stats.GetStat(StatType.ProjectileCount))); //한번에 발사할 총알 수
 
         //총알들을 좌우 대칭으로 퍼지게 하기 위한 시작 각도 계산
         float minAngle = -(numberOfProjectilesPerShot / 2f) + projectilesAngleSpace + 0.5f *

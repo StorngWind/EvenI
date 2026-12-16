@@ -1,22 +1,32 @@
 using UnityEngine;
+using System.Collections.Generic;
 
-//캐릭터의 기본 능력치를 저장하고 관리하는 클래스
+
 public class StatHandler : MonoBehaviour
 {
-    //1부터 100사이 값만 허용
-    [Range(1, 100)][SerializeField] private int health = 100;
+    [SerializeField] private StatData statData;
+    private readonly Dictionary<StatType, float> currentStats = new();
+    private bool initialized;
 
-    //외부에서 접근 가능한 프로퍼티 (값 변경시 자동으로 0~100 제한)
-    public int Health
+    public int Health => Mathf.Max(1, Mathf.RoundToInt(GetStat(StatType.Health)));
+    public float Speed => Mathf.Max(0f, GetStat(StatType.Speed));
+
+    private void Awake()
     {
-        get => health;
-        set => health = Mathf.Clamp(value, 0, 100);
+        InitializeStats();
     }
 
-    [Range(1f, 20f)][SerializeField] private float speed = 2.4f;
-    public float Speed
+    private void InitializeStats()
     {
-        get => speed;
-        set => speed = Mathf.Clamp(value, 0, 20);
+        if (initialized) return;
+        foreach(StatEntry entry in statData.stats)
+            currentStats[entry.statType] = entry.baseValue;
+        initialized = true;
+    }
+
+    public float GetStat(StatType type)
+    {
+        InitializeStats();
+        return currentStats.TryGetValue(type, out float value) ? value : 0;
     }
 }

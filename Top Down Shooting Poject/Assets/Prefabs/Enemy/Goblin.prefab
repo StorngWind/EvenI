@@ -270,8 +270,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00e9eea5c62000c40be7aa1a5948bd91, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatHandler
-  health: 10
-  speed: 2.52
+  statData: {fileID: 11400000, guid: f4fcaf0362717304e9d0522bcd9cfef5, type: 2}
 --- !u!114 &7539101747113305062
 MonoBehaviour:
   m_ObjectHideFlags: 0
