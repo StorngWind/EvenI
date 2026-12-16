@@ -12,6 +12,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private CameraShake cameraShake;
 
     private int stageKey = 1; // 현재 진행 중인 스테이지 번호
+    private StageInstance progress; // 현재 스테이지 진행 상황
     private ResourceController resource; // 플레이어 체력 관리 컴포넌트
     private int currentWaveIndex;        // 현재 웨이브 번호
 
@@ -33,6 +34,8 @@ public class GameManager : MonoBehaviour
     public void StartGame()
     {
         if (IsPlaying) return;
+        progress = StageSaveManager.LoadStageInstance() ?? new StageInstance();
+        progress.Resolve();
 
         IsPlaying = true;
         uiManager.SetPlayGame();
@@ -41,29 +44,20 @@ public class GameManager : MonoBehaviour
 
     private void StartStage()
     {
-        StageInfo stage = StageData.Find(stageKey);
-        if(stage == null)
-        {
-            FinishGame(true);
-            return;
-        }
-        uiManager.ChangeProgress(stageKey, currentWaveIndex + 1);
-        if (stage.waves[currentWaveIndex].hasBoss)
-            cameraShake.ShakeCamera(1, .8f, 1);
-        enemyManager.StartStage(stage, currentWaveIndex);
+        uiManager.ChangeProgress(progress.stageKey, progress.currentWave + 1);
+        WaveData wave = progress.currentStageInfo.waves[progress.currentWave];
+        if (wave.hasBoss) cameraShake.ShakeCamera(1, .8f, 1);
+        enemyManager.StartStage(progress.currentStageInfo, progress.currentWave);
+        StageSaveManager.SaveStageInstance(progress);
     }
 
     // 현재 웨이브 종료 시 호출
     public void EndOfWave()
     {
         if (!IsPlaying) return;
-        currentWaveIndex++;
-        if(currentWaveIndex >= StageData.Find(stageKey).waves.Length)
-        {
-            stageKey++;
-            currentWaveIndex = 0;
-        }
-        StartStage();
+
+        if (progress.MoveNext()) StartStage();
+        else FinishGame(true);
     }
 
     // 게임 오버 처리
@@ -75,6 +69,7 @@ public class GameManager : MonoBehaviour
     private void FinishGame(bool completed)
     {
         if (!IsPlaying) return;
+        StageSaveManager.ClearSavedStage();
         IsPlaying = false;
         enemyManager.StopWave();
         uiManager.SetGameOver(completed);
