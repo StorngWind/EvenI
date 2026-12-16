@@ -5,6 +5,8 @@ public class ProjectileManager : MonoBehaviour
     private static ProjectileManager instance;
     public static ProjectileManager Instance { get { return instance; } }
 
+    [SerializeField] private ObjectPoolManager pool;
+
     //발사할 투사체 프리팹 배열
     [SerializeField] private GameObject[] projectilePrefabs;
 
@@ -19,10 +21,7 @@ public class ProjectileManager : MonoBehaviour
     
     public void ShootBullet(RangeWeaponHandler rangeWeaponHandler, Vector2 startPosition, Vector2 direction)
     {
-        //해당 무기에서 사용할 투사체 프리팹 가져오기
-        GameObject origin = projectilePrefabs[rangeWeaponHandler.BulletIndex];
-        //지정된 위치에 투사체 생성
-        GameObject obj = Instantiate(origin, startPosition, Quaternion.identity, projectileContainer);
+        GameObject obj = pool.GetObject(rangeWeaponHandler.BulletIndex, startPosition, Quaternion.identity);
 
         //투사체 초기 정보 전달 방향,무기데이터
         ProjectileController projectileController = obj.GetComponent<ProjectileController>();
